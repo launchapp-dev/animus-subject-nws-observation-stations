@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-nws-observation-stations"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "National Weather Service observation stations subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-nws-observation-stations"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "nws.observation_station/list",
+  "nws.observation_station/get",
+  "nws.observation_station/schema",
+  "health/check",
+]
+subject_kinds = ["nws.observation_station"]
+
+[[env]]
+key = "NWS_OBSERVATION_STATIONS_API_URL"
+description = "Optional NWS API base URL. Defaults to https://api.weather.gov."
+required = false
+
+[[env]]
+key = "NWS_OBSERVATION_STATIONS_STATE"
+description = "Optional comma-separated state or marine area code filter. Defaults to MD."
+required = false
+
+[[env]]
+key = "NWS_OBSERVATION_STATIONS_IDS"
+description = "Optional comma-separated observation station identifiers for list calls, for example KJFK,KDCA."
+required = false
+
+[[env]]
+key = "NWS_OBSERVATION_STATIONS_PROVIDER"
+description = "Optional local provider filter applied after fetch, for example ASOS-HFM or MesoWest."
+required = false
+
+[[env]]
+key = "NWS_OBSERVATION_STATIONS_LOCAL_QUERY"
+description = "Optional local text query applied to station metadata after fetch."
+required = false
+
+[[env]]
+key = "NWS_OBSERVATION_STATIONS_LIMIT"
+description = "Optional maximum station count from 1 to 500. Defaults to 100."
+required = false
